@@ -1,4 +1,4 @@
-# Putt Matto ⛳
+# Next Stage ⛳
 
 Un videogioco 2D di minigolf (solo putt) che si gioca nel browser, da computer con la tastiera o da telefono con il touch.
 
@@ -7,7 +7,7 @@ Un videogioco 2D di minigolf (solo putt) che si gioca nel browser, da computer c
 - Un giro è di **9 buche**.
 - Ogni buca va chiusa in **massimo 2 colpi**. Se non ce la fai, **ricominci il percorso dalla buca 1**.
 - **Power up, hole in one**: se imbuchi al primo colpo, alla buca successiva hai **3 colpi** invece di 2.
-- Ogni giro completato vale **1 vittoria**. Le vittorie si spendono nel **Negozio** per comprare nuovi personaggi.
+- Ogni giro completato dà **vittorie** in base alla difficoltà del percorso (da 3 a 10). Le vittorie si spendono nel **Negozio** per comprare nuovi personaggi.
 
 ## Comandi
 
@@ -29,14 +29,25 @@ Un videogioco 2D di minigolf (solo putt) che si gioca nel browser, da computer c
 | Spinoso | 9 vittorie | Un cactus con un fiore in testa |
 | Bullone | 10 vittorie | Robot con antenna lampeggiante |
 | Nuvolo | 10 vittorie | Una nuvoletta con le gambe a goccia che piove |
+| Bandiera 2027 | 15 vittorie | Una bandiera che sventola con scritto 2027, spara coriandoli |
+| Baffodrago | 20 vittorie | Un draghetto fantastico con i baffi a forma di 2027 |
 
 Ogni personaggio speciale lascia una scia diversa dietro la pallina. Vittorie e personaggi vengono salvati nel browser (localStorage) del dispositivo.
 
-## Le 9 buche
+## I percorsi
 
-1. Il rettilineo · 2. Il muretto · 3. La sabbiera · 4. La curva · 5. La discesa · 6. Lo zig-zag · 7. I funghi · 8. Il pendolo · 9. Il gran finale
+Ci sono 6 percorsi da 9 buche: si sceglie quale giocare dopo aver premuto *Gioca*. Più il percorso è difficile, più vittorie vale.
 
-Sabbia (rallenta molto), pendenze (frecce), funghi che rimbalzano e blocchi che si muovono.
+| Percorso | Vittorie | Ostacoli |
+|---|---|---|
+| Il Prato | 3 | muretti, sabbia, pendenze, funghi, blocchi mobili |
+| La Spiaggia | 4 | lagune, dune, un molo stretto, onde che si muovono |
+| Il Ghiacciaio | 5 | lastre di ghiaccio che fanno scivolare, eliche rotanti, crepacci |
+| Il Vulcano | 7 | fiumi di lava, rampe acceleratrici, pistoni |
+| Lo Spazio | 8 | portali IN → OUT, asteroidi, satelliti in orbita, gravità che spinge di lato |
+| La Giungla | 10 | fiumi, radici, un tempio, la palude e la cascata che spinge indietro |
+
+**Acqua e lava**: se la pallina ci finisce dentro torna dove l'hai colpita e il colpo è perso.
 
 ## Come avviarlo
 
@@ -47,7 +58,7 @@ Per giocarci dal telefono la cosa più comoda è **GitHub Pages**: nel repo vai 
 ## Struttura
 
 - `index.html`, `style.css`: pagina e schermate (menu, negozio, regole, pausa, risultato)
-- `js/physics.js`: fisica della pallina e disegno delle 9 buche
+- `js/physics.js`: fisica della pallina e disegno dei 6 percorsi
 - `js/characters.js`: personaggi (prezzi, descrizioni, disegno)
 - `js/game.js`: logica di gioco, comandi, negozio e salvataggi
-- `tools/verifica-buche.js`: controlla con Node che ogni buca si possa chiudere in 2 colpi (`node tools/verifica-buche.js`)
+- `tools/verifica-buche.js`: controlla con Node che ogni buca si possa chiudere in 2 colpi (`node tools/verifica-buche.js` oppure `node tools/verifica-buche.js spiaggia` per un solo percorso)

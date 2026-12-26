@@ -1,4 +1,4 @@
-// Personaggi di Putt Matto: dati del negozio e disegno su canvas.
+// Personaggi di Next Stage: dati del negozio e disegno su canvas.
 // Ogni personaggio è disegnato con i "piedi" nell'origine, alto circa 66 unità.
 (function (root) {
   'use strict';
@@ -38,6 +38,16 @@
       id: 'nuvolo', name: 'Nuvolo', cost: 10,
       desc: 'Una nuvoletta permalosa: quando sbaglia, piove.',
       trail: { color: '#b9d3ea', kind: 'drop' },
+    },
+    {
+      id: 'bandiera2027', name: 'Bandiera 2027', cost: 15, isNew: true,
+      desc: 'Una bandiera che sventola il nuovo anno. Spara coriandoli a ogni tiro.',
+      trail: { color: '#f5c542', kind: 'confetti' },
+    },
+    {
+      id: 'baffodrago', name: 'Baffodrago', cost: 20, isNew: true,
+      desc: 'Un draghetto fantastico con i baffi a forma di 2027. Lascia scintille d\u2019oro.',
+      trail: { color: '#ffd43b', kind: 'spark' },
     },
   ];
 
@@ -332,6 +342,96 @@
       ctx.restore();
       line(ctx, 10, -35 + bob, 7, -30, '#c7d2de', 3);
       putter(ctx, 7, -30);
+    },
+
+    bandiera2027(ctx, t) {
+      // gambe
+      ctx.fillStyle = '#3b3b4f';
+      rr(ctx, -7, -20, 5, 18, 2); ctx.fill();
+      rr(ctx, 2, -20, 5, 18, 2); ctx.fill();
+      ctx.fillStyle = '#1f1f2e';
+      rr(ctx, -9, -4, 8, 4, 2); ctx.fill();
+      rr(ctx, 1, -4, 8, 4, 2); ctx.fill();
+      // asta della bandiera: è il corpo
+      ctx.fillStyle = '#c9ced6';
+      rr(ctx, -3, -68, 6, 50, 3); ctx.fill();
+      circle(ctx, 0, -70, 4, '#f5c542');
+      // telo che sventola con scritto 2027
+      const fw = 40, fh = 26, top = -66;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(3, top);
+      for (let x = 0; x <= fw; x += 4) ctx.lineTo(3 + x, top + Math.sin(t * 6 - x * 0.18) * 3 * (x / fw));
+      for (let x = fw; x >= 0; x -= 4) ctx.lineTo(3 + x, top + fh + Math.sin(t * 6 - x * 0.18) * 3 * (x / fw));
+      ctx.closePath();
+      const g = ctx.createLinearGradient(3, top, 3, top + fh);
+      g.addColorStop(0, '#1f3fa8'); g.addColorStop(1, '#6a2bb8');
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = '#f5c542';
+      ctx.font = 'bold 13px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('2027', 3 + fw / 2, top + fh / 2 + Math.sin(t * 6 - 3.6) * 1.5);
+      for (let i = 0; i < 5; i++) circle(ctx, 8 + i * 8, top + 4 + (i % 2) * 20, 1.2, '#ffffff');
+      ctx.restore();
+      // faccia sull'asta
+      eyes(ctx, 0, -46, 2.4, 1.6, '#ffffff', '#1b1b1b');
+      ctx.beginPath(); ctx.arc(0, -41, 2, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.strokeStyle = '#1b1b1b'; ctx.lineWidth = 1; ctx.stroke();
+      // braccia e putter
+      line(ctx, -2, -38, 6, -31, '#c9ced6', 3);
+      line(ctx, 2, -38, 7, -31, '#c9ced6', 3);
+      putter(ctx, 7, -31);
+    },
+
+    baffodrago(ctx, t) {
+      const body = '#7b4fd6', belly = '#f0d58a', dark = '#5a35a8';
+      // coda
+      ctx.strokeStyle = body; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-8, -14); ctx.quadraticCurveTo(-22, -10 + Math.sin(t * 3) * 3, -20, -26); ctx.stroke();
+      ctx.fillStyle = '#ff7a1a';
+      ctx.beginPath(); ctx.moveTo(-20, -26); ctx.lineTo(-25, -32); ctx.lineTo(-16, -30); ctx.closePath(); ctx.fill();
+      // zampe
+      ctx.fillStyle = dark;
+      rr(ctx, -9, -16, 7, 15, 3); ctx.fill();
+      rr(ctx, 2, -16, 7, 15, 3); ctx.fill();
+      // ali che sbattono
+      const flap = Math.sin(t * 5) * 4;
+      ctx.fillStyle = 'rgba(160, 120, 255, 0.85)';
+      ctx.beginPath(); ctx.moveTo(-6, -40); ctx.lineTo(-24, -52 - flap); ctx.lineTo(-18, -36); ctx.closePath(); ctx.fill();
+      // corpo
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.ellipse(0, -30, 11, 15, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = belly;
+      ctx.beginPath(); ctx.ellipse(1, -28, 6, 10, 0, 0, Math.PI * 2); ctx.fill();
+      // braccia e putter
+      line(ctx, 8, -36, 7, -30, body, 3.5);
+      putter(ctx, 7, -30);
+      // testa
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.ellipse(1, -55, 12, 10, 0, 0, Math.PI * 2); ctx.fill();
+      // muso
+      ctx.fillStyle = '#9a74e8';
+      ctx.beginPath(); ctx.ellipse(4, -51, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // corna
+      ctx.fillStyle = '#f5c542';
+      ctx.beginPath(); ctx.moveTo(-6, -63); ctx.lineTo(-9, -73); ctx.lineTo(-2, -64); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(5, -64); ctx.lineTo(7, -74); ctx.lineTo(10, -62); ctx.closePath(); ctx.fill();
+      eyes(ctx, 1, -58, 4, 2, '#ffffff', '#1b1b1b');
+      circle(ctx, 4, -52, 1.3, dark);
+      // baffi a forma di 2027: "20" a sinistra e "27" a destra del naso
+      const wig = Math.sin(t * 4) * 0.08;
+      ctx.fillStyle = '#f5c542';
+      ctx.strokeStyle = '#7a4b00';
+      ctx.lineWidth = 0.6;
+      ctx.font = 'bold 8px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.save(); ctx.translate(1, -49); ctx.rotate(-0.25 + wig);
+      ctx.textAlign = 'right'; ctx.strokeText('20', 0, 0); ctx.fillText('20', 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(7, -49); ctx.rotate(0.25 - wig);
+      ctx.textAlign = 'left'; ctx.strokeText('27', 0, 0); ctx.fillText('27', 0, 0); ctx.restore();
     },
   };
 
