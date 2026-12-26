@@ -34,7 +34,7 @@
   //  portals   portali a senso unico: { a: [x, y], b: [x, y] }
   const COURSES = [
     {
-      id: 'prato', name: 'Il Prato', desc: 'Il percorso classico per imparare: muretti, sabbia, pendenze e funghi.',
+      id: 'prato', name: 'Il Prato', reward: 3, desc: 'Il percorso classico per imparare: muretti, sabbia, pendenze e funghi.',
       theme: { green: '#3fa34d', stripe: '#47ad55', border: '#7a4b26', borderHi: '#a8743f', bg: '#14361f', bgSpot: '#18402a' },
       holes: [
         { name: 'Il rettilineo', ball: [240, 620], hole: [240, 150] },
@@ -68,7 +68,7 @@
     },
 
     {
-      id: 'spiaggia', name: 'La Spiaggia', desc: 'Lagune, dune e un molo stretto. Se finisci in acqua il colpo è perso.',
+      id: 'spiaggia', name: 'La Spiaggia', reward: 4, desc: 'Lagune, dune e un molo stretto. Se finisci in acqua il colpo è perso.',
       theme: { green: '#45a85a', stripe: '#4db263', border: '#c9a26b', borderHi: '#e3c28f', bg: '#d9c08a', bgSpot: '#e4cd99' },
       holes: [
         { name: 'La riva', ball: [240, 620], hole: [240, 140], water: [[18, 330, 150, 90], [312, 330, 150, 90]] },
@@ -107,7 +107,7 @@
     },
 
     {
-      id: 'ghiacciaio', name: 'Il Ghiacciaio', desc: 'Lastre di ghiaccio che fanno scivolare la pallina ed eliche che girano.',
+      id: 'ghiacciaio', name: 'Il Ghiacciaio', reward: 5, desc: 'Lastre di ghiaccio che fanno scivolare la pallina ed eliche che girano.',
       theme: { green: '#4f9e86', stripe: '#57a78f', border: '#8fb3c9', borderHi: '#c4dceb', bg: '#173041', bgSpot: '#1c3a4f' },
       holes: [
         { name: 'La pista', ball: [240, 640], hole: [240, 140], ice: [[60, 220, 360, 340]] },
@@ -139,7 +139,7 @@
     },
 
     {
-      id: 'vulcano', name: 'Il Vulcano', desc: 'Fiumi di lava, rampe che sparano la pallina e pistoni.',
+      id: 'vulcano', name: 'Il Vulcano', reward: 7, desc: 'Fiumi di lava, rampe che sparano la pallina e pistoni.',
       theme: { green: '#5b8a3c', stripe: '#639343', border: '#3a3030', borderHi: '#5a4a48', bg: '#2a1410', bgSpot: '#351a14' },
       holes: [
         { name: 'La colata', ball: [240, 640], hole: [240, 140], lava: [[18, 330, 180, 60], [282, 330, 180, 60]] },
@@ -181,7 +181,7 @@
     },
 
     {
-      id: 'spazio', name: 'Lo Spazio', desc: 'Portali che teletrasportano, asteroidi e satelliti in orbita.',
+      id: 'spazio', name: 'Lo Spazio', reward: 8, desc: 'Portali che teletrasportano, asteroidi e satelliti in orbita.',
       theme: { green: '#3b4190', stripe: '#434a9c', border: '#8d96ab', borderHi: '#c3cad8', bg: '#0a0a1c', bgSpot: '#11112a', stars: true },
       holes: [
         {
@@ -227,7 +227,7 @@
     },
 
     {
-      id: 'giungla', name: 'La Giungla', desc: 'Fiumi, radici, un tempio nascosto e cascate che spingono indietro.',
+      id: 'giungla', name: 'La Giungla', reward: 10, desc: 'Fiumi, radici, un tempio nascosto e cascate che spingono indietro.',
       theme: { green: '#2f8a3e', stripe: '#369446', border: '#5a3d1e', borderHi: '#7d5a2f', bg: '#0e2a14', bgSpot: '#123419' },
       holes: [
         {

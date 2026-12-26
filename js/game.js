@@ -165,6 +165,12 @@
       const name = document.createElement('div');
       name.className = 'name';
       name.textContent = c.name;
+      if (c.isNew) {
+        const badge = document.createElement('span');
+        badge.className = 'new-badge';
+        badge.textContent = 'NUOVO';
+        name.appendChild(badge);
+      }
       card.appendChild(name);
       const desc = document.createElement('p');
       desc.className = 'desc';
@@ -247,6 +253,45 @@
   });
   $('btn-pause').addEventListener('click', () => { if (S.screen === null) show('pause'); });
 
+  // ---------- novità all'apertura ----------
+  const NEWS_ID = 'buon-anno-2027';
+  function showNews() {
+    if (save.seenNews === NEWS_ID) return;
+    const box = $('news');
+    box.classList.remove('hidden');
+    const close = () => {
+      box.classList.add('hidden');
+      save.seenNews = NEWS_ID;
+      persist();
+      const first = $('screen-menu').querySelector('button');
+      if (first) first.focus({ preventScroll: true });
+    };
+    $('news-close').onclick = close;
+    $('news-shop').onclick = () => { close(); show('shop'); };
+    setTimeout(() => $('news-close').focus({ preventScroll: true }), 40);
+    confettiRain();
+  }
+  function confettiRain() {
+    const cv = $('news-confetti');
+    const c = cv.getContext('2d');
+    const pieces = Array.from({ length: 70 }, () => ({
+      x: Math.random(), y: -Math.random(), v: 0.002 + Math.random() * 0.004,
+      r: Math.random() * Math.PI, col: ['#f5c542', '#e5484d', '#4ff0ff', '#7bd36a', '#c08bff'][(Math.random() * 5) | 0],
+    }));
+    const tick = () => {
+      if ($('news').classList.contains('hidden')) return;
+      cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+      for (const p of pieces) {
+        p.y += p.v; p.r += 0.1;
+        if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+        c.save(); c.translate(p.x * cv.width, p.y * cv.height); c.rotate(p.r);
+        c.fillStyle = p.col; c.fillRect(-3, -5, 6, 10); c.restore();
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
   // ---------- giro e buche ----------
   const lastHole = () => P.COURSES[S.courseIdx].holes.length - 1;
   const theme = () => P.COURSES[S.courseIdx].theme;
@@ -263,9 +308,10 @@
       b.style.setProperty('--c-border', c.theme.border);
       const done = save.completed[c.id] || 0;
       b.innerHTML = `<span class="course-swatch"></span><span class="course-text"><span class="course-name"></span>` +
-        `<span class="course-desc"></span><span class="course-done"></span></span>`;
+        `<span class="course-desc"></span><span class="course-reward"></span><span class="course-done"></span></span>`;
       b.querySelector('.course-name').textContent = c.name;
       b.querySelector('.course-desc').textContent = c.desc;
+      b.querySelector('.course-reward').textContent = `🏆 ${c.reward} vittorie`;
       b.querySelector('.course-done').textContent = done ? `✓ Completato ${done} ${done === 1 ? 'volta' : 'volte'}` : 'Mai completato';
       list.appendChild(b);
     });
@@ -352,8 +398,9 @@
     if (S.holeIndex === lastHole()) {
       const cdef = P.COURSES[S.courseIdx];
       save.completed[cdef.id] = (save.completed[cdef.id] || 0) + 1;
-      save.wins++;
-      save.totalWins++;
+      const reward = cdef.reward || 1;
+      save.wins += reward;
+      save.totalWins += reward;
       persist();
       sfx.win();
       S.phase = 'idle';
@@ -365,7 +412,7 @@
           : `<br>Ancora ${next.cost - save.wins} per sbloccare <b>${next.name}</b>.`;
       }
       showResult('Giro completato! 🏆',
-        `Hai chiuso tutte e 9 le buche del percorso <b>${cdef.name}</b>. <b>+1 vittoria</b>.<br>Vittorie da spendere: <b>${save.wins}</b>${tip}`,
+        `Hai chiuso tutte e 9 le buche del percorso <b>${cdef.name}</b>. <b>+${reward} vittorie</b>.<br>Vittorie da spendere: <b>${save.wins}</b>${tip}`,
         [['Rigioca questo percorso', 'restart', true], ['Altri percorsi', 'play'], ['Negozio', 'shop'], ['Menu', 'menu']]);
     } else {
       loadHole(S.holeIndex + 1);
@@ -420,6 +467,11 @@
     if (t.kind === 'drop') { p.x += (Math.random() - 0.5) * 6; p.y += (Math.random() - 0.5) * 6; p.r = 1.8 + Math.random(); }
     if (t.kind === 'petal') { p.vx = (Math.random() - 0.5); p.vy = (Math.random() - 0.5); p.r = 2.5; }
     if (t.kind === 'pixel') { p.r = 2.5; }
+    if (t.kind === 'confetti') {
+      const cols = ['#f5c542', '#e5484d', '#4ff0ff', '#7bd36a', '#c08bff'];
+      p.color = cols[(Math.random() * cols.length) | 0];
+      p.vx = (Math.random() - 0.5) * 2.5; p.vy = (Math.random() - 0.5) * 2.5; p.r = 2.6; p.kind = 'pixel';
+    }
     S.particles.push(p);
   }
   function updateParticles() {
@@ -852,6 +904,10 @@
   document.addEventListener('keydown', (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
+    if (!$('news').classList.contains('hidden')) {
+      if (k === 'Escape') { $('news-close').click(); e.preventDefault(); }
+      return;
+    }
     if (S.screen !== null) {
       if (k === 'Escape') {
         if (S.screen === 'pause') show(null);
@@ -937,6 +993,7 @@
   });
 
   show('menu');
+  showNews();
 
   // Accesso per i test automatici.
   window.__putt = { S, save, shoot, loadHole, startRound, show, P };

@@ -20,6 +20,23 @@
     </div>
 
     <div id="toast" aria-live="polite"></div>
+
+    <!-- NOVITÀ: AGGIORNAMENTO BUON ANNO -->
+    <div id="news" class="news hidden" role="dialog" aria-modal="true" aria-labelledby="news-title">
+      <canvas id="news-confetti" aria-hidden="true"></canvas>
+      <div class="panel news-panel">
+        <p class="news-kicker">Nuovo aggiornamento</p>
+        <h2 id="news-title">Aggiornamento buon anno! 🎉</h2>
+        <ul class="rules">
+          <li>2 nuove skin nel Negozio: <b>Bandiera 2027</b> e <b>Baffodrago</b>, il draghetto con i baffi a forma di 2027.</li>
+          <li>Ora i percorsi più difficili valgono di più: da <b>3 vittorie</b> per Il Prato fino a <b>10</b> per La Giungla.</li>
+        </ul>
+        <div class="buttons">
+          <button id="news-shop" class="primary">Vai al Negozio</button>
+          <button id="news-close">Gioca</button>
+        </div>
+      </div>
+    </div>
     <div id="controls-hint" class="hidden"></div>
 
     <!-- MENU PRINCIPALE -->
@@ -42,7 +59,7 @@
     <section id="screen-courses" class="screen hidden">
       <div class="panel wide">
         <h2>Scegli il percorso</h2>
-        <p class="tagline">Ogni percorso ha 9 buche e vale 1 vittoria quando lo completi.</p>
+        <p class="tagline">Ogni percorso ha 9 buche. Più è difficile, più vittorie vale.</p>
         <div id="course-list" class="course-list"></div>
         <div class="buttons">
           <button data-action="menu">Indietro</button>
@@ -70,7 +87,7 @@
           <li>Un giro è di <b>9 buche</b>.</li>
           <li>Ogni buca va chiusa in <b>massimo 2 colpi</b>. Se non ce la fai, <b>ricominci dalla buca 1</b>.</li>
           <li><b>Hole in one</b>: se la imbuchi al primo colpo, alla buca dopo hai <b>3 colpi</b>.</li>
-          <li>Ogni giro completato vale <b>1 vittoria</b>. Con le vittorie compri nuovi personaggi nel Negozio.</li>
+          <li>Ogni giro completato ti dà <b>vittorie</b>: più il percorso è difficile, più ne vale (da 3 a 10). Con le vittorie compri nuovi personaggi nel Negozio.</li>
           <li>Ci sono <b>6 percorsi</b> a tema. Occhio all'<b>acqua</b> e alla <b>lava</b>: la pallina torna dove l'hai colpita e il colpo è perso. I <b>portali IN</b> ti teletrasportano al portale <b>OUT</b>.</li>
         </ul>
         <h3>Telefono (touch)</h3>
