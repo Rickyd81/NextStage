@@ -47,6 +47,7 @@
         <canvas id="menu-preview" width="180" height="200"></canvas>
         <p class="menu-char"><span id="menu-char-name">Gino</span></p>
         <p class="wins">🏆 Vittorie: <strong id="menu-wins">0</strong></p>
+        <p id="menu-token" class="token-banner hidden"></p>
         <div class="buttons">
           <button data-action="play" class="primary">Gioca</button>
           <button data-action="shop">Negozio</button>
@@ -72,6 +73,7 @@
       <div class="panel wide">
         <h2>Negozio</h2>
         <p class="wins">🏆 Vittorie da spendere: <strong id="shop-wins">0</strong></p>
+        <p id="shop-token" class="token-banner hidden"></p>
         <div id="shop-grid" class="shop-grid"></div>
         <div class="buttons">
           <button data-action="menu">Indietro</button>
@@ -87,6 +89,7 @@
           <li>Un giro è di <b>9 buche</b>.</li>
           <li>Ogni buca va chiusa in <b>massimo 2 colpi</b>. Se non ce la fai, <b>ricominci dalla buca 1</b>.</li>
           <li><b>Hole in one</b>: se la imbuchi al primo colpo, alla buca dopo hai <b>3 colpi</b>.</li>
+          <li><b>Token golf</b> 🪙: ogni volta che fai buca, in qualsiasi percorso, hai l'<b>1%</b> di probabilità di trovarlo. Per 24 ore puoi usare <b>gratis tutti i personaggi</b> del Negozio.</li>
           <li>Ogni giro completato ti dà <b>vittorie</b>: più il percorso è difficile, più ne vale (da 3 a 10). Con le vittorie compri nuovi personaggi nel Negozio.</li>
           <li>Ci sono <b>6 percorsi</b> a tema. Occhio all'<b>acqua</b> e alla <b>lava</b>: la pallina torna dove l'hai colpita e il colpo è perso. I <b>portali IN</b> ti teletrasportano al portale <b>OUT</b>.</li>
         </ul>

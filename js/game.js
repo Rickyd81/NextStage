@@ -13,7 +13,7 @@
   // ---------- salvataggio ----------
   const save = loadSave();
   function loadSave() {
-    const base = { wins: 0, totalWins: 0, owned: ['gino'], selected: 'gino', completed: {} };
+    const base = { wins: 0, totalWins: 0, owned: ['gino'], selected: 'gino', completed: {}, freeShopUntil: 0 };
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (data && typeof data === 'object') {
@@ -21,7 +21,8 @@
         if (!Array.isArray(merged.owned)) merged.owned = ['gino'];
         if (!merged.owned.includes('gino')) merged.owned.push('gino');
         if (!merged.completed || typeof merged.completed !== 'object') merged.completed = {};
-        if (!merged.owned.includes(merged.selected)) merged.selected = 'gino';
+        if (typeof merged.freeShopUntil !== 'number') merged.freeShopUntil = 0;
+        if (!merged.owned.includes(merged.selected) && Date.now() >= merged.freeShopUntil) merged.selected = 'gino';
         return merged;
       }
     } catch (e) { /* salvataggio non disponibile: si gioca lo stesso */ }
@@ -29,6 +30,21 @@
   }
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) { /* ignora */ }
+  }
+  // ---------- token golf ----------
+  const TOKEN_CHANCE = 0.01;          // 1% a ogni buca completata
+  const TOKEN_DURATION = 24 * 60 * 60 * 1000;
+  const freeShop = () => Date.now() < save.freeShopUntil;
+  const canUse = (id) => save.owned.includes(id) || freeShop();
+  function freeShopLeft() {
+    const ms = Math.max(0, save.freeShopUntil - Date.now());
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    return h > 0 ? `${h} ore e ${m} minuti` : `${m} minuti`;
+  }
+  // se il token è scaduto e il personaggio scelto non è stato comprato, si torna a Gino
+  function checkTokenExpired() {
+    if (!canUse(save.selected)) { save.selected = 'gino'; persist(); }
   }
   const charById = (id) => CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
 
@@ -62,6 +78,8 @@
     timer: 0,
     sink: 0,
     particles: [],
+    tokenGlow: 0,
+    forceToken: false,
     lastInput: 'touch',
   };
   const keys = new Set();
@@ -144,12 +162,19 @@
   }
 
   function refreshMenu() {
+    checkTokenExpired();
+    $('menu-token').classList.toggle('hidden', !freeShop());
+    if (freeShop()) $('menu-token').textContent = `🪙 Token golf attivo: negozio gratis ancora per ${freeShopLeft()}`;
     $('menu-wins').textContent = save.wins;
     $('menu-char-name').textContent = charById(save.selected).name;
   }
 
   function buildShop() {
     $('shop-wins').textContent = save.wins;
+    checkTokenExpired();
+    const banner = $('shop-token');
+    banner.classList.toggle('hidden', !freeShop());
+    if (freeShop()) banner.innerHTML = `🪙 <b>Token golf attivo!</b> Tutti i personaggi sono gratis ancora per ${freeShopLeft()}.`;
     const grid = $('shop-grid');
     grid.innerHTML = '';
     for (const c of CHARACTERS) {
@@ -178,14 +203,16 @@
       card.appendChild(desc);
       const price = document.createElement('div');
       price.className = 'price';
-      price.textContent = owned ? (c.cost === 0 ? 'Personaggio iniziale' : 'Già tuo') : `🏆 ${c.cost} vittorie`;
+      price.textContent = owned ? (c.cost === 0 ? 'Personaggio iniziale' : 'Già tuo')
+        : freeShop() ? '🪙 Gratis con il token golf' : `🏆 ${c.cost} vittorie`;
       card.appendChild(price);
       const btn = document.createElement('button');
       if (selected) {
         btn.textContent = 'In uso';
         btn.disabled = true;
-      } else if (owned) {
-        btn.textContent = 'Usa';
+      } else if (owned || freeShop()) {
+        btn.textContent = owned ? 'Usa' : 'Usa gratis';
+        if (!owned) btn.className = 'primary';
         btn.onclick = () => { save.selected = c.id; persist(); buildShop(); focusCard(c.id); };
       } else if (save.wins >= c.cost) {
         btn.textContent = `Compra (${c.cost} 🏆)`;
@@ -319,6 +346,7 @@
   function startRound(courseIdx) {
     S.courseIdx = courseIdx || 0;
     S.bonusNext = false;
+    checkTokenExpired();
     loadHole(0);
     show(null);
   }
@@ -376,6 +404,18 @@
   function onHoled() {
     S.phase = 'sinking';
     S.sink = 0;
+    const token = S.forceToken || Math.random() < TOKEN_CHANCE;
+    S.forceToken = false;
+    if (token) {
+      save.freeShopUntil = Date.now() + TOKEN_DURATION;
+      persist();
+      S.tokenGlow = 1;
+      sfx.win();
+      burst(S.course.hole.x, S.course.hole.y, '#ffd43b', 60);
+      toast('🪙 Complimenti, hai trovato il token golf!<small>Tutto il negozio è gratis per 24 ore</small>', 3200);
+      S.timer = 200;
+      return;
+    }
     const ace = S.strokes === 1;
     if (ace) {
       sfx.ace();
@@ -486,6 +526,7 @@
   // ---------- aggiornamento (60 tick al secondo) ----------
   function update() {
     S.tick++;
+    if (S.tokenGlow > 0) S.tokenGlow = Math.max(0, S.tokenGlow - 1 / 240);
     if (S.course) for (const b of S.course.bumpers) b.flash = Math.max(0, b.flash - 0.06);
     updateParticles();
     if (S.screen !== null) return;
@@ -592,6 +633,7 @@
 
     // buca
     const h = c.hole;
+    if (S.tokenGlow > 0) drawTokenGlow(h, t);
     ctx.fillStyle = '#2d7a3a';
     ctx.beginPath(); ctx.arc(h.x, h.y, HOLE_R + 3, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#0c1a10';
@@ -757,6 +799,46 @@
     rr(w.x, w.y, w.w, w.h, 5); ctx.fill();
     ctx.fillStyle = '#a8743f';
     rr(w.x + 2, w.y + 2, w.w - 4, Math.min(8, w.h / 3), 3); ctx.fill();
+  }
+
+  function drawTokenGlow(h, t) {
+    const a = Math.min(1, S.tokenGlow * 1.5);
+    ctx.save();
+    ctx.globalAlpha = a;
+    const r = 70 + Math.sin(t * 0.15) * 8;
+    const g = ctx.createRadialGradient(h.x, h.y, 4, h.x, h.y, r);
+    g.addColorStop(0, 'rgba(255, 230, 120, 0.95)');
+    g.addColorStop(0.4, 'rgba(255, 200, 40, 0.45)');
+    g.addColorStop(1, 'rgba(255, 200, 40, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(h.x, h.y, r, 0, Math.PI * 2); ctx.fill();
+    // raggi che girano
+    ctx.strokeStyle = 'rgba(255, 240, 170, 0.8)';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 10; i++) {
+      const ang = t * 0.03 + (i * Math.PI * 2) / 10;
+      ctx.beginPath();
+      ctx.moveTo(h.x + Math.cos(ang) * 22, h.y + Math.sin(ang) * 22);
+      ctx.lineTo(h.x + Math.cos(ang) * 44, h.y + Math.sin(ang) * 44);
+      ctx.stroke();
+    }
+    // moneta che sale dalla buca
+    const rise = (1 - S.tokenGlow) * 50;
+    const cx = h.x, cy = h.y - 20 - rise;
+    const squash = Math.abs(Math.cos(t * 0.12));
+    ctx.fillStyle = '#b98c13';
+    ctx.beginPath(); ctx.ellipse(cx, cy + 1.5, 13 * squash + 1, 13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.beginPath(); ctx.ellipse(cx, cy, 13 * squash + 1, 13, 0, 0, Math.PI * 2); ctx.fill();
+    if (squash > 0.4) {
+      ctx.fillStyle = '#7a5a00';
+      ctx.font = 'bold 9px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(squash, 1); ctx.fillText('GOLF', 0, 0.5); ctx.restore();
+    }
+    ctx.restore();
   }
 
   function drawFlag(c, t) {
@@ -996,5 +1078,5 @@
   showNews();
 
   // Accesso per i test automatici.
-  window.__putt = { S, save, shoot, loadHole, startRound, show, P };
+  window.__putt = { S, save, freeShop, shoot, loadHole, startRound, show, P };
 })();
