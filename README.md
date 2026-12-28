@@ -9,6 +9,10 @@ Un videogioco 2D di minigolf (solo putt) che si gioca nel browser, da computer c
 - **Power up, hole in one**: se imbuchi al primo colpo, alla buca successiva hai **3 colpi** invece di 2.
 - Ogni giro completato dà **vittorie** in base alla difficoltà del percorso (da 3 a 10). Le vittorie si spendono nel **Negozio** per comprare nuovi personaggi.
 
+## Token golf 🪙
+
+Ogni volta che fai buca, in qualsiasi percorso, c'è l'**1%** di probabilità di trovare il **token golf**: la buca si illumina e compare "Complimenti, hai trovato il token golf!". Per **24 ore** (anche chiudendo e riaprendo il gioco) tutti i personaggi del Negozio si possono usare gratis. Allo scadere restano solo quelli comprati con le vittorie.
+
 ## Comandi
 
 | | Tastiera | Telefono |
