@@ -265,6 +265,85 @@
         },
       ],
     },
+    {
+      id: 'deserto', name: 'Il Deserto', reward: 4, desc: 'Dune infinite, cactus che rimbalzano e un\u2019oasi da evitare.',
+      theme: { green: '#7fa84a', stripe: '#88b152', border: '#b8864b', borderHi: '#d9a86a', bg: '#c9934f', bgSpot: '#d6a35f' },
+      holes: [
+        { name: 'La carovana', ball: [240, 650], hole: [240, 120], sand: [[18, 300, 170, 140], [292, 300, 170, 140]] },
+        { name: 'I cactus', ball: [240, 650], hole: [240, 110], bumpers: [[140, 260, 16], [340, 260, 16], [240, 380, 18], [140, 500, 16], [340, 500, 16]] },
+        { name: 'L\u2019oasi', ball: [240, 650], hole: [240, 120], water: [[170, 300, 140, 120]], sand: [[18, 200, 120, 80]] },
+        { name: 'La duna', ball: [100, 650], hole: [380, 120], slopes: [[18, 250, 444, 180, -0.07, 0]] },
+        { name: 'La piramide', ball: [240, 650], hole: [240, 120], walls: [[90, 420, 300, 22], [140, 300, 200, 22], [190, 190, 100, 22]] },
+        { name: 'Il miraggio', ball: [380, 650], hole: [100, 140], walls: [[18, 360, 300, 24]], portals: [{ a: [380, 450], b: [380, 250] }] },
+        { name: 'Il serpente', ball: [400, 650], hole: [100, 110], walls: [[18, 520, 330, 20], [132, 300, 330, 20]] },
+        { name: 'Le sabbie mobili', ball: [240, 650], hole: [240, 120], sand: [[18, 230, 444, 60], [18, 420, 444, 60]], bumpers: [[240, 350, 20]] },
+        { name: 'Il tesoro', ball: [100, 650], hole: [380, 120], sand: [[300, 220, 162, 60]], movers: [{ x: 240, y: 380, w: 110, h: 22, amp: 130, speed: 0.03 }], walls: [[18, 520, 250, 22]] },
+      ],
+    },
+
+    {
+      id: 'citta', name: 'La Città', reward: 6, desc: 'Palazzi, incroci con le macchine che passano e un tombino che teletrasporta.',
+      theme: { green: '#4f8f5a', stripe: '#579863', border: '#5c6370', borderHi: '#8a929e', bg: '#2b2f36', bgSpot: '#343941' },
+      holes: [
+        { name: 'Il marciapiede', ball: [240, 650], hole: [240, 120], walls: [[18, 300, 170, 30], [292, 300, 170, 30]] },
+        { name: 'L\u2019incrocio', ball: [240, 650], hole: [240, 110], movers: [{ x: 240, y: 360, w: 90, h: 34, amp: 150, speed: 0.035 }] },
+        { name: 'I palazzi', ball: [240, 650], hole: [240, 120], walls: [[60, 220, 90, 90], [330, 220, 90, 90], [195, 400, 90, 90]] },
+        { name: 'Il semaforo', ball: [240, 660], hole: [240, 110], movers: [{ x: 240, y: 260, w: 90, h: 30, amp: 150, speed: 0.03 }, { x: 240, y: 460, w: 90, h: 30, amp: 150, speed: -0.04 }] },
+        { name: 'Il tombino', ball: [100, 650], hole: [380, 130], walls: [[18, 330, 444, 26]], portals: [{ a: [100, 450], b: [380, 240] }] },
+        { name: 'La fontana', ball: [240, 650], hole: [240, 110], water: [[190, 310, 100, 100]], bumpers: [[150, 360, 14], [330, 360, 14]] },
+        { name: 'Il parcheggio', ball: [400, 650], hole: [80, 110], walls: [[100, 200, 20, 120], [200, 200, 20, 120], [300, 200, 20, 120], [100, 430, 20, 120], [200, 430, 20, 120], [300, 430, 20, 120]] },
+        { name: 'Il cantiere', ball: [240, 650], hole: [240, 110], sand: [[18, 380, 200, 120]], spinners: [{ x: 330, y: 280, len: 150, speed: 0.035 }] },
+        { name: 'Il grattacielo', ball: [240, 660], hole: [240, 150], walls: [[160, 80, 18, 150], [302, 80, 18, 150], [160, 80, 160, 16]], movers: [{ x: 240, y: 400, w: 90, h: 30, amp: 150, speed: 0.035 }] },
+      ],
+    },
+
+    {
+      id: 'castello', name: 'Il Castello', reward: 7, desc: 'Fossato, ponte levatoio, torri e le pale del mulino del re.',
+      theme: { green: '#4e8a46', stripe: '#56934e', border: '#6f6a63', borderHi: '#9c968d', bg: '#1d2a33', bgSpot: '#24333d' },
+      holes: [
+        { name: 'Il fossato', ball: [240, 650], hole: [240, 120], water: [[18, 330, 190, 50], [272, 330, 190, 50]] },
+        { name: 'Il ponte levatoio', ball: [240, 650], hole: [240, 120], water: [[18, 330, 182, 50], [280, 330, 182, 50]], movers: [{ x: 240, y: 260, w: 80, h: 20, amp: 140, speed: 0.025 }] },
+        { name: 'Le torri', ball: [240, 650], hole: [240, 120], bumpers: [[120, 300, 30], [360, 300, 30], [240, 460, 30]] },
+        { name: 'Le mura', ball: [100, 650], hole: [380, 120], walls: [[18, 480, 290, 26], [172, 290, 290, 26]] },
+        { name: 'Il mulino del re', ball: [240, 650], hole: [240, 110], spinners: [{ x: 240, y: 340, len: 220, speed: 0.025 }] },
+        { name: 'Il cortile', ball: [240, 650], hole: [240, 170], walls: [[140, 90, 200, 16], [140, 90, 16, 170], [324, 90, 16, 170], [140, 244, 70, 16], [270, 244, 70, 16]], sand: [[60, 400, 120, 80]] },
+        { name: 'La segreta', ball: [400, 650], hole: [80, 120], walls: [[18, 300, 444, 24]], portals: [{ a: [80, 450], b: [400, 200] }], lava: [[180, 150, 120, 60]] },
+        { name: 'Il drago', ball: [240, 650], hole: [240, 110], lava: [[18, 250, 160, 50], [302, 250, 160, 50]], movers: [{ x: 240, y: 420, w: 100, h: 22, amp: 130, speed: 0.035 }] },
+        { name: 'La sala del trono', ball: [240, 660], hole: [240, 120], water: [[18, 480, 160, 40], [302, 480, 160, 40]], spinners: [{ x: 240, y: 340, len: 160, speed: -0.035 }], bumpers: [[120, 200, 16], [360, 200, 16]] },
+      ],
+    },
+
+    {
+      id: 'nuvole', name: 'Le Nuvole', reward: 9, desc: 'Sopra il cielo: vento che spinge, nuvole che rimbalzano e arcobaleni-portale.',
+      theme: { green: '#5aa7c9', stripe: '#63b0d1', border: '#eef3f8', borderHi: '#ffffff', bg: '#7cc3ea', bgSpot: '#8dcdf0' },
+      holes: [
+        { name: 'La brezza', ball: [240, 650], hole: [240, 120], slopes: [[18, 250, 444, 200, 0.07, 0]] },
+        { name: 'I cumuli', ball: [240, 660], hole: [240, 110], bumpers: [[150, 240, 26], [330, 240, 26], [240, 360, 26], [150, 480, 26], [330, 480, 26]] },
+        { name: 'L\u2019arcobaleno', ball: [100, 650], hole: [380, 120], walls: [[18, 360, 444, 24]], portals: [{ a: [100, 480], b: [100, 250] }] },
+        { name: 'La tempesta', ball: [240, 650], hole: [240, 110], slopes: [[18, 180, 444, 120, -0.08, 0], [18, 400, 444, 120, 0.08, 0]] },
+        { name: 'I fulmini', ball: [240, 660], hole: [240, 110], spinners: [{ x: 160, y: 280, len: 130, speed: 0.045 }, { x: 320, y: 460, len: 130, speed: -0.045 }] },
+        { name: 'Il volo', ball: [240, 660], hole: [240, 110], boosts: [[200, 500, 80, 60, 0, -0.35]], bumpers: [[240, 300, 22]] },
+        { name: 'Le mongolfiere', ball: [240, 660], hole: [240, 110], movers: [{ x: 150, y: 360, w: 24, h: 90, amp: 110, speed: 0.03, axis: 'y' }, { x: 330, y: 360, w: 24, h: 90, amp: 110, speed: -0.03, axis: 'y' }], bumpers: [[240, 360, 18]] },
+        { name: 'Il ciclone', ball: [240, 650], hole: [240, 140], spinners: [{ x: 240, y: 340, len: 170, speed: 0.025 }], bumpers: [[120, 480, 18], [360, 480, 18]] },
+        { name: 'Il cielo stellato', ball: [100, 660], hole: [380, 110], walls: [[18, 500, 300, 22]], portals: [{ a: [80, 420], b: [380, 330] }], slopes: [[162, 160, 300, 100, -0.06, 0]] },
+      ],
+    },
+
+    {
+      id: 'caverna', name: 'La Caverna', reward: 10, desc: 'Buio, stalattiti, fiumi sotterranei di lava e gallerie segrete.',
+      theme: { green: '#3d6b4a', stripe: '#447452', border: '#3a3633', borderHi: '#5c5651', bg: '#121212', bgSpot: '#1a1918' },
+      holes: [
+        { name: 'L\u2019ingresso', ball: [240, 650], hole: [240, 110], walls: [[18, 300, 180, 30], [282, 300, 180, 30]], bumpers: [[240, 450, 16]] },
+        { name: 'Le stalattiti', ball: [240, 660], hole: [240, 110], bumpers: [[100, 200, 14], [200, 250, 14], [300, 200, 14], [380, 260, 14], [150, 380, 14], [260, 400, 14], [360, 420, 14]] },
+        { name: 'Il fiume sotterraneo', ball: [100, 650], hole: [380, 120], water: [[18, 330, 300, 50]], slopes: [[318, 300, 144, 110, 0, -0.1]] },
+        { name: 'La galleria', ball: [400, 650], hole: [80, 120], walls: [[18, 260, 444, 22], [18, 460, 444, 22]], portals: [{ a: [400, 560], b: [240, 370] }, { a: [80, 370], b: [80, 200] }] },
+        { name: 'Il lago di lava', ball: [240, 650], hole: [240, 120], lava: [[18, 280, 170, 160], [292, 280, 170, 160]], ice: [[188, 280, 104, 160]] },
+        { name: 'I pipistrelli', ball: [240, 660], hole: [240, 110], movers: [{ x: 240, y: 250, w: 70, h: 20, amp: 150, speed: 0.04 }, { x: 240, y: 360, w: 70, h: 20, amp: 150, speed: -0.035 }, { x: 240, y: 470, w: 70, h: 20, amp: 150, speed: 0.03 }] },
+        { name: 'Il cristallo', ball: [240, 660], hole: [240, 110], ice: [[18, 18, 444, 684]], spinners: [{ x: 240, y: 360, len: 180, speed: 0.03 }] },
+        { name: 'Il crollo', ball: [100, 650], hole: [380, 110], walls: [[18, 480, 280, 22], [182, 300, 280, 22]], lava: [[18, 150, 130, 50]], bumpers: [[90, 390, 16]] },
+        { name: 'Il cuore della montagna', ball: [240, 660], hole: [240, 140], lava: [[18, 380, 170, 40], [292, 380, 170, 40]], spinners: [{ x: 240, y: 260, len: 140, speed: 0.035 }], movers: [{ x: 240, y: 520, w: 90, h: 20, amp: 130, speed: 0.03 }] },
+      ],
+    },
   ];
 
   const rect = ([x, y, w, h]) => ({ x, y, w, h });
