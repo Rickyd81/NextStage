@@ -40,7 +40,7 @@ Ogni personaggio speciale lascia una scia diversa dietro la pallina. Vittorie e 
 
 ## I percorsi
 
-Ci sono 6 percorsi da 9 buche: si sceglie quale giocare dopo aver premuto *Gioca*. Più il percorso è difficile, più vittorie vale.
+Ci sono 11 percorsi da 9 buche: si sceglie quale giocare dopo aver premuto *Gioca*. Più il percorso è difficile, più vittorie vale.
 
 | Percorso | Vittorie | Ostacoli |
 |---|---|---|
@@ -50,6 +50,11 @@ Ci sono 6 percorsi da 9 buche: si sceglie quale giocare dopo aver premuto *Gioca
 | Il Vulcano | 7 | fiumi di lava, rampe acceleratrici, pistoni |
 | Lo Spazio | 8 | portali IN → OUT, asteroidi, satelliti in orbita, gravità che spinge di lato |
 | La Giungla | 10 | fiumi, radici, un tempio, la palude e la cascata che spinge indietro |
+| Il Deserto | 4 | dune di sabbia, cactus che rimbalzano, un'oasi, la piramide |
+| La Città | 6 | palazzi, macchine che passano agli incroci, un tombino-portale, il cantiere |
+| Il Castello | 7 | fossato, ponte levatoio, torri, il mulino del re, la segreta con la lava |
+| Le Nuvole | 9 | vento che spinge, nuvole che rimbalzano, arcobaleni-portale, fulmini |
+| La Caverna | 10 | stalattiti, fiume sotterraneo, gallerie con due portali, lago di lava |
 
 **Acqua e lava**: se la pallina ci finisce dentro torna dove l'hai colpita e il colpo è perso.
 
@@ -62,7 +67,7 @@ Per giocarci dal telefono la cosa più comoda è **GitHub Pages**: nel repo vai 
 ## Struttura
 
 - `index.html`, `style.css`: pagina e schermate (menu, negozio, regole, pausa, risultato)
-- `js/physics.js`: fisica della pallina e disegno dei 6 percorsi
+- `js/physics.js`: fisica della pallina e disegno degli 11 percorsi
 - `js/characters.js`: personaggi (prezzi, descrizioni, disegno)
 - `js/game.js`: logica di gioco, comandi, negozio e salvataggi
 - `tools/verifica-buche.js`: controlla con Node che ogni buca si possa chiudere in 2 colpi (`node tools/verifica-buche.js` oppure `node tools/verifica-buche.js spiaggia` per un solo percorso)
