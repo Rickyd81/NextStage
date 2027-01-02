@@ -190,12 +190,6 @@
       const name = document.createElement('div');
       name.className = 'name';
       name.textContent = c.name;
-      if (c.isNew) {
-        const badge = document.createElement('span');
-        badge.className = 'new-badge';
-        badge.textContent = 'NUOVO';
-        name.appendChild(badge);
-      }
       card.appendChild(name);
       const desc = document.createElement('p');
       desc.className = 'desc';
@@ -279,45 +273,6 @@
     else if (a === 'resume') show(null);
   });
   $('btn-pause').addEventListener('click', () => { if (S.screen === null) show('pause'); });
-
-  // ---------- novità all'apertura ----------
-  const NEWS_ID = 'buon-anno-2027';
-  function showNews() {
-    if (save.seenNews === NEWS_ID) return;
-    const box = $('news');
-    box.classList.remove('hidden');
-    const close = () => {
-      box.classList.add('hidden');
-      save.seenNews = NEWS_ID;
-      persist();
-      const first = $('screen-menu').querySelector('button');
-      if (first) first.focus({ preventScroll: true });
-    };
-    $('news-close').onclick = close;
-    $('news-shop').onclick = () => { close(); show('shop'); };
-    setTimeout(() => $('news-close').focus({ preventScroll: true }), 40);
-    confettiRain();
-  }
-  function confettiRain() {
-    const cv = $('news-confetti');
-    const c = cv.getContext('2d');
-    const pieces = Array.from({ length: 70 }, () => ({
-      x: Math.random(), y: -Math.random(), v: 0.002 + Math.random() * 0.004,
-      r: Math.random() * Math.PI, col: ['#f5c542', '#e5484d', '#4ff0ff', '#7bd36a', '#c08bff'][(Math.random() * 5) | 0],
-    }));
-    const tick = () => {
-      if ($('news').classList.contains('hidden')) return;
-      cv.width = cv.clientWidth; cv.height = cv.clientHeight;
-      for (const p of pieces) {
-        p.y += p.v; p.r += 0.1;
-        if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
-        c.save(); c.translate(p.x * cv.width, p.y * cv.height); c.rotate(p.r);
-        c.fillStyle = p.col; c.fillRect(-3, -5, 6, 10); c.restore();
-      }
-      requestAnimationFrame(tick);
-    };
-    tick();
-  }
 
   // ---------- giro e buche ----------
   const lastHole = () => P.COURSES[S.courseIdx].holes.length - 1;
@@ -986,10 +941,6 @@
   document.addEventListener('keydown', (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-    if (!$('news').classList.contains('hidden')) {
-      if (k === 'Escape') { $('news-close').click(); e.preventDefault(); }
-      return;
-    }
     if (S.screen !== null) {
       if (k === 'Escape') {
         if (S.screen === 'pause') show(null);
@@ -1075,7 +1026,6 @@
   });
 
   show('menu');
-  showNews();
 
   // Accesso per i test automatici.
   window.__putt = { S, save, freeShop, shoot, loadHole, startRound, show, P };
