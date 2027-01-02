@@ -40,12 +40,12 @@
       trail: { color: '#b9d3ea', kind: 'drop' },
     },
     {
-      id: 'bandiera2027', name: 'Bandiera 2027', cost: 15, isNew: true,
+      id: 'bandiera2027', name: 'Bandiera 2027', cost: 15,
       desc: 'Una bandiera che sventola il nuovo anno. Spara coriandoli a ogni tiro.',
       trail: { color: '#f5c542', kind: 'confetti' },
     },
     {
-      id: 'baffodrago', name: 'Baffodrago', cost: 20, isNew: true,
+      id: 'baffodrago', name: 'Baffodrago', cost: 20,
       desc: 'Un draghetto fantastico con i baffi a forma di 2027. Lascia scintille d\u2019oro.',
       trail: { color: '#ffd43b', kind: 'spark' },
     },
